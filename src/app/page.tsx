@@ -6,8 +6,11 @@ import News from "@/components/News";
 import Results from "@/components/Results";
 import AboutValorant from "@/components/AboutValorant";
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function HomePage() {
+  const { t } = useLanguage();
+
   return (
     <div className="mx-auto max-w-[100rem] px-5 pb-10">
       <div className="flex items-start gap-5 xl:gap-6">
@@ -49,7 +52,7 @@ export default function HomePage() {
           <div className="content-rise stagger-3 card">
             <div className="card-header">
               <h2 className="card-title text-[var(--color-text-primary)]">
-                Upcoming Valorant Matches
+                {t("upcomingMatches")}
               </h2>
             </div>
 
@@ -57,7 +60,7 @@ export default function HomePage() {
 
             <div className="card-footer text-center">
               <Link href="/matches" className="link-accent">
-                All upcoming matches -&gt;
+                {t("allUpcomingMatches")}
               </Link>
             </div>
           </div>
@@ -65,7 +68,7 @@ export default function HomePage() {
           <div className="content-rise stagger-5 card">
             <div className="card-header">
               <h2 className="card-title text-[var(--color-text-primary)]">
-                Latest Valorant Results
+                {t("latestResults")}
               </h2>
             </div>
 
@@ -73,7 +76,7 @@ export default function HomePage() {
 
             <div className="card-footer text-center">
               <Link href="/matches?tab=finished" className="link-accent">
-                All match results -&gt;
+                {t("allMatchResults")}
               </Link>
             </div>
           </div>

@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { AuthContextProvider } from "@/context/AuthContext"; // assuming context is here
 import LayoutShell from "@/components/LayoutShell";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export const metadata: Metadata = {
   title: "Strafe",
@@ -20,7 +21,9 @@ export default function RootLayout({
         <div id="portal" />
         {/* AuthProvider must be a client component */}
         <AuthContextProvider>
-          <LayoutShell>{children}</LayoutShell>
+          <LanguageProvider>
+            <LayoutShell>{children}</LayoutShell>
+          </LanguageProvider>
         </AuthContextProvider>
       </body>
     </html>

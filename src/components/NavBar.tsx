@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function NavBar() {
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   const navItems = [
-    { path: "/", label: "Home" },
-    { path: "/matches", label: "Matches" },
-    { path: "/tournaments", label: "Tournaments" },
-    { path: "/news", label: "News" },
-    { path: "/stats", label: "Stats" },
+    { path: "/", label: t("navHome") },
+    { path: "/matches", label: t("navMatches") },
+    { path: "/tournaments", label: t("navTournaments") },
+    { path: "/news", label: t("navNews") },
+    { path: "/stats", label: t("navStats") },
     { path: "/ai", label: "AI" },
   ];
 

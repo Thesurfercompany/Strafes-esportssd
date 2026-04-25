@@ -5,6 +5,7 @@ import Modal from "@/components/Modal";
 import Authentication from "@/components/Authentication";
 import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
+import { Language, useLanguage } from "@/context/LanguageContext";
 
 export default function LayoutShell({
   children,
@@ -13,6 +14,7 @@ export default function LayoutShell({
 }) {
   const [showModal, setShowModal] = useState(false);
   const { globalUser, globalData, signOutUser } = useAuth();
+  const { language, setLanguage, t } = useLanguage();
 
   const handleCloseModal = () => setShowModal(false);
 
@@ -33,8 +35,25 @@ export default function LayoutShell({
             </span>
           </div>
 
-          {globalUser ? (
-            <div className="relative group inline-block">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 rounded-md border border-[var(--color-border-default)] px-3 py-2">
+              <span className="text-xs font-semibold text-[var(--color-text-muted)]">
+                {t("language")}
+              </span>
+              <select
+                aria-label={t("language")}
+                value={language}
+                onChange={(event) => setLanguage(event.target.value as Language)}
+                className="bg-transparent text-sm font-semibold text-[var(--color-text-primary)] outline-none"
+              >
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="pt">Português</option>
+              </select>
+            </div>
+
+            {globalUser ? (
+              <div className="relative group inline-block">
               <div className="flex items-center gap-3 cursor-pointer">
                 <div className="flex flex-col text-right">
                   <span className="text-[var(--color-primary)] font-bold">
@@ -54,25 +73,26 @@ export default function LayoutShell({
               <div className="absolute right-0 mt-2 w-40 bg-[var(--color-bg-card)] border border-[var(--color-border-default)] rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 overflow-hidden">
                 <ul className="text-sm">
                   <li className="px-4 py-1 text-[var(--color-text-primary)] hover:bg-[var(--color-bg-surface-elevated)] cursor-pointer transition-colors">
-                    Profile
+                    {t("profile")}
                   </li>
                   <li
                     className="px-4 py-1 bg-[var(--color-primary)] text-black font-semibold hover:bg-[var(--color-primary-hover)] cursor-pointer transition-colors"
                     onClick={signOutUser}
                   >
-                    Sign Out
+                    {t("signOut")}
                   </li>
                 </ul>
               </div>
-            </div>
-          ) : (
-            <button
-              onClick={() => setShowModal(true)}
-              className="btn-outline-accent"
-            >
-              Log In
-            </button>
-          )}
+              </div>
+            ) : (
+              <button
+                onClick={() => setShowModal(true)}
+                className="btn-outline-accent"
+              >
+                {t("login")}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="mt-4 bg-[var(--color-bg-surface-elevated)]/95">
@@ -103,7 +123,7 @@ export default function LayoutShell({
                     STRAFE
                   </p>
                   <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                    Everything esports, all in one place.
+                    {t("footerTagline")}
                   </p>
                 </div>
               </div>

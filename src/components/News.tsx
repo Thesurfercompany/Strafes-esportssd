@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 import useValorantApiWithCache from "../app/api/Valorant";
 
 interface NewsItem {
@@ -39,6 +40,7 @@ function normalizeNewsUrl(value: string) {
 }
 
 export default function News({ newsView }: NewsProps) {
+  const { t } = useLanguage();
   const { data: newsData, loading } = useValorantApiWithCache<NewsItem[]>({
     key: "news-storage",
     url: "storage/news",
@@ -104,7 +106,7 @@ export default function News({ newsView }: NewsProps) {
   if (loading) {
     return (
       <div className="p-4">
-        <p className="body-text">Loading...</p>
+        <p className="body-text">{t("loading")}</p>
       </div>
     );
   }
@@ -112,7 +114,7 @@ export default function News({ newsView }: NewsProps) {
   if (!newsData || newsData.length === 0) {
     return (
       <div className="p-4">
-        <p className="body-text">No news found.</p>
+        <p className="body-text">{t("noNews")}</p>
       </div>
     );
   }
@@ -135,7 +137,7 @@ export default function News({ newsView }: NewsProps) {
 
           <div className="absolute right-6 top-1 z-10 md:right-7">
             <div className="inline-flex rounded-xl border border-[rgba(255,255,255,0.14)] bg-[rgba(23,23,23,0.72)] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.08em] text-white backdrop-blur-sm">
-              Latest News
+              {t("latestNews")}
             </div>
           </div>
 
@@ -153,7 +155,7 @@ export default function News({ newsView }: NewsProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center text-base font-semibold text-[var(--color-primary)] transition-opacity hover:opacity-80"
             >
-              Read more -<span className="ml-1">{">"}</span>
+              {t("readMore")}
             </a>
           </div>
         </div>
@@ -178,7 +180,7 @@ export default function News({ newsView }: NewsProps) {
                   rel="noopener noreferrer"
                   className="link-accent"
                 >
-                  Read more -<span className="ml-1">{">"}</span>
+                  {t("readMore")}
                 </a>
               </div>
             </article>
